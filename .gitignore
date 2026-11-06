@@ -13,3 +13,4 @@ artifacts/runs/
 *.log
 dist/
 build/
+reports/.presentation-build/
