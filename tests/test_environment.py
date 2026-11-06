@@ -9,6 +9,20 @@ def test_gym_api_and_determinism():
     check_env(EnergyEnv(np.ones(24) * 2), skip_render_check=True)
 
 
+def test_observation_does_not_leak_future_demand():
+    first = np.ones(24)
+    second = np.ones(24)
+    second[12:] = 8.0
+    a, b = EnergyEnv(first), EnergyEnv(second)
+    obs_a, _ = a.reset()
+    obs_b, _ = b.reset()
+    np.testing.assert_array_equal(obs_a, obs_b)
+    for _ in range(11):
+        obs_a, *_ = a.step(2)
+        obs_b, *_ = b.step(2)
+        np.testing.assert_array_equal(obs_a, obs_b)
+
+
 def test_energy_efficiency_and_grid_balance():
     env = EnergyEnv(np.ones(24) * 3)
     env.reset()
