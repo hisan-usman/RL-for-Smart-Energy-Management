@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-energy"
+version = "0.1.0"
+description = "Reproducible battery-control benchmark on real household demand"
+requires-python = ">=3.11"
+authors = [{name = "Muhammad Hisan Usman", email = "hisan.usman20@gmail.com"}]
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4", "scipy>=1.12,<2", "gymnasium>=1.0,<2", "matplotlib>=3.8,<4"]
+
+[project.optional-dependencies]
+deep = ["torch>=2.3,<3"]
+demo = ["streamlit>=1.40,<2"]
+report = ["reportlab>=4,<6"]
+dev = ["pytest>=8,<10", "ruff>=0.8,<1"]
+all = ["rl-energy[deep,demo,report,dev]"]
+
+[project.scripts]
+rl-energy = "rl_energy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
