@@ -83,7 +83,11 @@ class EnergyEnv(gym.Env):
         self.commands = np.linspace(-self.config.power_kw, self.config.power_kw, 5)
         self.action_space = spaces.Discrete(5)
         # sin time, cos time, demand, SOC, price, time left, running peak.
-        self.observation_space = spaces.Box(-np.inf, np.inf, shape=(7,), dtype=np.float32)
+        largest = np.finfo(np.float32).max
+        self.observation_space = spaces.Box(
+            np.array([-1, -1, 0, 0, 0, 0, 0], dtype=np.float32),
+            np.array([1, 1, largest, 1, 1, 1, largest], dtype=np.float32),
+        )
         self.done = True
 
     def _obs(self):

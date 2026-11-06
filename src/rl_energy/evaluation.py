@@ -13,7 +13,8 @@ def rollout(demand, policy, config=None, scale=4.0):
         action=int(policy(env,obs))
         obs,_,_,_,info=env.step(action)
         trace.append({k:v for k,v in info.items() if k!='action_mask'})
-    total=lambda k: float(sum(i[k] for i in trace))
+    def total(k):
+        return float(sum(i[k] for i in trace))
     metrics=dict(bill=total('energy_cost')+total('settlement_cost'),
                  energy_cost=total('energy_cost'),settlement_cost=total('settlement_cost'),
                  reward=total('reward'),peak_kw=trace[-1]['peak_kw'],wear_cost=total('wear_cost'),
