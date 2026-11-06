@@ -35,8 +35,15 @@ class BatteryConfig:
             raise ValueError("Capacity, power and efficiency must be positive")
         if not (0 <= self.min_soc <= self.initial_soc <= self.max_soc <= 1):
             raise ValueError("SOC limits must bracket the initial SOC")
-        if min(self.wear_per_kwh, self.peak_weight, self.invalid_action_penalty,
-               self.settlement_price) < 0:
+        if (
+            min(
+                self.wear_per_kwh,
+                self.peak_weight,
+                self.invalid_action_penalty,
+                self.settlement_price,
+            )
+            < 0
+        ):
             raise ValueError("Economic weights must be nonnegative")
 
 
@@ -46,10 +53,12 @@ def tariff(hour: int) -> float:
 
 
 def feasible_power(demand: float, energy: float, config: BatteryConfig) -> tuple[float, float]:
-    low = max(-config.power_kw, -demand,
-              -(energy - config.min_soc * config.capacity_kwh) * config.efficiency)
-    high = min(config.power_kw,
-               (config.max_soc * config.capacity_kwh - energy) / config.efficiency)
+    low = max(
+        -config.power_kw,
+        -demand,
+        -(energy - config.min_soc * config.capacity_kwh) * config.efficiency,
+    )
+    high = min(config.power_kw, (config.max_soc * config.capacity_kwh - energy) / config.efficiency)
     return min(0.0, low), max(0.0, high)
 
 
@@ -70,11 +79,16 @@ def terminal_settlement(energy: float, config: BatteryConfig) -> tuple[float, fl
 class EnergyEnv(gym.Env):
     metadata = {"render_modes": []}
 
-    def __init__(self, demand: np.ndarray, config: BatteryConfig | None = None,
-                 demand_scale: float = 4.0):
+    def __init__(
+        self, demand: np.ndarray, config: BatteryConfig | None = None, demand_scale: float = 4.0
+    ):
         super().__init__()
         self.demand = np.asarray(demand, dtype=np.float64)
-        if self.demand.shape != (24,) or not np.isfinite(self.demand).all() or (self.demand < 0).any():
+        if (
+            self.demand.shape != (24,)
+            or not np.isfinite(self.demand).all()
+            or (self.demand < 0).any()
+        ):
             raise ValueError("Expected 24 finite nonnegative hourly demands")
         self.config = config or BatteryConfig()
         if not np.isfinite(demand_scale) or demand_scale <= 0:
@@ -92,16 +106,24 @@ class EnergyEnv(gym.Env):
 
     def _obs(self):
         hour = min(self.hour, 23)
-        return np.array([np.sin(2*np.pi*hour/24), np.cos(2*np.pi*hour/24),
-                         self.demand[hour]/self.demand_scale,
-                         self.energy/self.config.capacity_kwh, tariff(hour)/0.42,
-                         (24-self.hour)/24, self.peak/self.demand_scale], dtype=np.float32)
+        return np.array(
+            [
+                np.sin(2 * np.pi * hour / 24),
+                np.cos(2 * np.pi * hour / 24),
+                self.demand[hour] / self.demand_scale,
+                self.energy / self.config.capacity_kwh,
+                tariff(hour) / 0.42,
+                (24 - self.hour) / 24,
+                self.peak / self.demand_scale,
+            ],
+            dtype=np.float32,
+        )
 
     def mask(self):
         if self.done:
             return np.array([False, False, True, False, False])
         lo, hi = feasible_power(self.demand[self.hour], self.energy, self.config)
-        return (self.commands >= lo-1e-9) & (self.commands <= hi+1e-9)
+        return (self.commands >= lo - 1e-9) & (self.commands <= hi + 1e-9)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
@@ -121,28 +143,50 @@ class EnergyEnv(gym.Env):
         requested = float(self.commands[action])
         lo, hi = feasible_power(demand, self.energy, c)
         power = float(np.clip(requested, lo, hi))
-        clipped = int(abs(requested-power) > 1e-8)
+        clipped = int(abs(requested - power) > 1e-8)
         before = self.energy
-        self.energy += power*c.efficiency if power >= 0 else power/c.efficiency
-        grid = max(0.0, demand+power)
+        self.energy += power * c.efficiency if power >= 0 else power / c.efficiency
+        grid = max(0.0, demand + power)
         energy_cost = grid * tariff(self.hour)
-        wear = abs(power)*c.wear_per_kwh
-        peak_increment = max(self.peak, grid)-self.peak
+        wear = abs(power) * c.wear_per_kwh
+        peak_increment = max(self.peak, grid) - self.peak
         self.peak = max(self.peak, grid)
         self.hour += 1
         self.done = self.hour == 24
-        settlement, settle_wear, settle_grid = (terminal_settlement(self.energy, c)
-                                                if self.done else (0.0, 0.0, 0.0))
-        reward = -(energy_cost+wear+c.peak_weight*peak_increment+
-                   c.invalid_action_penalty*clipped+settlement+settle_wear)
-        physical_violation = int(self.energy < c.min_soc*c.capacity_kwh-1e-8 or
-                                 self.energy > c.max_soc*c.capacity_kwh+1e-8 or grid < -1e-8)
-        info = dict(hour=self.hour-1, demand_kw=demand, grid_kw=grid,
-                    requested_kw=requested, battery_kw=power, energy_before_kwh=before,
-                    energy_after_kwh=self.energy, soc=self.energy/c.capacity_kwh,
-                    price=tariff(self.hour-1), energy_cost=energy_cost,
-                    settlement_cost=settlement, settlement_grid_kwh=settle_grid,
-                    wear_cost=wear+settle_wear, peak_kw=self.peak, reward=reward,
-                    clipped_requests=clipped, physical_violations=physical_violation,
-                    action_mask=self.mask())
+        settlement, settle_wear, settle_grid = (
+            terminal_settlement(self.energy, c) if self.done else (0.0, 0.0, 0.0)
+        )
+        reward = -(
+            energy_cost
+            + wear
+            + c.peak_weight * peak_increment
+            + c.invalid_action_penalty * clipped
+            + settlement
+            + settle_wear
+        )
+        physical_violation = int(
+            self.energy < c.min_soc * c.capacity_kwh - 1e-8
+            or self.energy > c.max_soc * c.capacity_kwh + 1e-8
+            or grid < -1e-8
+        )
+        info = dict(
+            hour=self.hour - 1,
+            demand_kw=demand,
+            grid_kw=grid,
+            requested_kw=requested,
+            battery_kw=power,
+            energy_before_kwh=before,
+            energy_after_kwh=self.energy,
+            soc=self.energy / c.capacity_kwh,
+            price=tariff(self.hour - 1),
+            energy_cost=energy_cost,
+            settlement_cost=settlement,
+            settlement_grid_kwh=settle_grid,
+            wear_cost=wear + settle_wear,
+            peak_kw=self.peak,
+            reward=reward,
+            clipped_requests=clipped,
+            physical_violations=physical_violation,
+            action_mask=self.mask(),
+        )
         return self._obs(), float(reward), self.done, False, info
