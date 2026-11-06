@@ -1,0 +1,45 @@
+{
+  "source_rows": 2075259,
+  "missing_or_invalid_power": 25979,
+  "invalid_timestamps": 0,
+  "candidate_hours": 34589,
+  "rejected_hours": 446,
+  "complete_days": 1411,
+  "minimum_valid_minutes_per_hour": 54,
+  "imputation": "none; mean over observed minutes only; reject incomplete days",
+  "timezone": "source local wall-clock timestamps; timezone/DST not inferred",
+  "source": "https://doi.org/10.24432/C58K54",
+  "download_url": "https://archive.ics.uci.edu/static/public/235/individual+household+electric+power+consumption.zip",
+  "archive_sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff",
+  "license": "CC BY 4.0",
+  "units": "demand kW, hourly interval 1 h",
+  "splits": {
+    "train": {
+      "hours": 17352,
+      "days": 723,
+      "start": "2007-01-01 00:00:00",
+      "end": "2008-12-31 23:00:00",
+      "mean_kw": 1.0955182763932745,
+      "sha256": "10aef0cdb552c633f5ff5da842c2c676bd727ca1329eae92e0dc44016210dd52"
+    },
+    "validation": {
+      "hours": 8616,
+      "days": 359,
+      "start": "2009-01-01 00:00:00",
+      "end": "2009-12-31 23:00:00",
+      "mean_kw": 1.0801074009430238,
+      "sha256": "2c3ec4faef1ddbeb341c46cb58d1714b4f1ee5a93a14a202d7fa170cd07649ef"
+    },
+    "test": {
+      "hours": 7536,
+      "days": 314,
+      "start": "2010-01-01 00:00:00",
+      "end": "2010-11-25 23:00:00",
+      "mean_kw": 1.0598570924346564,
+      "sha256": "c83a9e2beb151ddf79cd9af10b09825b1f58a780a0d197b7e887b4518e3b5a90"
+    }
+  },
+  "excluded_years": [
+    2006
+  ]
+}
