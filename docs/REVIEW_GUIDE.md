@@ -13,12 +13,19 @@ with only a README on main.
 | 5 | feature/05-interactive-demo | Dashboard and battery-sizing sandbox |
 | 6 | feature/06-report-and-presentation | Report, presentation and documentation |
 
-PRs are stacked, initially targeting the preceding feature branch to keep each
-review diff focused. **Merge PR 1 into main, then retarget PR 2 to main before
-merging it.** Repeat this retargeting for subsequent PRs once their dependencies
-have reached main. Simply merging into the old feature base does not integrate
-that work into main. Keep branches until the stack is integrated.
+## Current integration status
 
-The complete project is on `feature/06-report-and-presentation`. Fetch and switch
-to that branch for a fresh checkout before approvals. No PR has been merged
-automatically. Local test outcomes are separate from GitHub Actions status.
+The owner merged PRs 1–5. PR 1 targeted main, while PRs 2–5 originally targeted
+their preceding feature branches. The approved changes were subsequently
+integrated into main, preserving those merge histories. Main commit `31e7a1e`
+contains exactly the application tree from the completed PR 5 feature branch.
+All 19 tests available on that application revision pass locally.
+
+**PR 6 remains open and now targets main directly.** Review and merge it normally
+when ready. It contains the final report, presentation, expanded documentation,
+CI coverage changes and an additional observation-causality test. Those changes
+are intentionally separate from the already approved application features.
+
+For the running application, use main. To inspect the complete project before
+PR 6 approval, use `feature/06-report-and-presentation`. No further base retargeting
+is needed. Local test outcomes are separate from GitHub Actions status.
