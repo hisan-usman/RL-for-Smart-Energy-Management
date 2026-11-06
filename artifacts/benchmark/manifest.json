@@ -1,0 +1,194 @@
+{
+  "settings": {
+    "seeds": [
+      7,
+      19,
+      42
+    ],
+    "episodes": 1500,
+    "check_every": 150,
+    "q_baseline": {
+      "alpha": 0.15,
+      "gamma": 0.97,
+      "epsilon_decay": 0.995
+    },
+    "q_variants": {
+      "baseline": {},
+      "alpha_005": {
+        "alpha": 0.05
+      },
+      "alpha_040": {
+        "alpha": 0.4
+      },
+      "gamma_090": {
+        "gamma": 0.9
+      },
+      "gamma_0995": {
+        "gamma": 0.995
+      },
+      "decay_099": {
+        "epsilon_decay": 0.99
+      },
+      "decay_0999": {
+        "epsilon_decay": 0.999
+      }
+    },
+    "dqn": {
+      "learning_rate": 0.0003,
+      "gamma": 0.97,
+      "epsilon_decay": 0.995
+    },
+    "battery": {},
+    "selection": "maximum full-year validation mean reward across all seeds; tie by config name"
+  },
+  "selection": {
+    "q_variant": "decay_0999",
+    "representative_seeds": {
+      "decay_0999": 7,
+      "ddqn": 42
+    },
+    "final_algorithm": "Double DQN",
+    "validation_reward_q": -7.037830130166534,
+    "validation_reward_dqn": -6.387885738900141,
+    "selection_rule": "maximum full-year validation mean reward across all seeds; tie by config name",
+    "test_used_for_selection": false
+  },
+  "battery": {
+    "capacity_kwh": 8.0,
+    "power_kw": 2.0,
+    "efficiency": 0.95,
+    "min_soc": 0.1,
+    "max_soc": 0.9,
+    "initial_soc": 0.5,
+    "wear_per_kwh": 0.01,
+    "peak_weight": 0.08,
+    "invalid_action_penalty": 0.25,
+    "settlement_price": 0.12
+  },
+  "test_days": 314,
+  "test_start": "2010-01-01",
+  "test_end": "2010-11-25",
+  "summary": {
+    "Double DQN": {
+      "bill": 5.7950239424989975,
+      "energy_cost": 5.617228158494904,
+      "settlement_cost": 0.17779578400409324,
+      "reward": -6.132526588331186,
+      "peak_kw": 2.735909943333333,
+      "wear_cost": 0.11862985036552158,
+      "throughput_kwh": 9.650743099787686,
+      "grid_kwh": 26.044528716605235,
+      "clipped_requests": 0.0,
+      "physical_violations": 0.0,
+      "final_soc": 0.32874273661861675,
+      "total_reward": -1925.6133487359923,
+      "seed_mean_bill_std": 0.11632206868952977
+    },
+    "No battery": {
+      "bill": 6.638947903717834,
+      "energy_cost": 6.638947903717834,
+      "settlement_cost": 0.0,
+      "reward": -6.845718116673248,
+      "peak_kw": 2.584627661942675,
+      "wear_cost": 0.0,
+      "throughput_kwh": 0.0,
+      "grid_kwh": 25.436570219331212,
+      "clipped_requests": 0.0,
+      "physical_violations": 0.0,
+      "final_soc": 0.5,
+      "total_reward": -2149.5554886354,
+      "seed_mean_bill_std": 0.0
+    },
+    "Oracle bound": {
+      "bill": 5.085298069518262,
+      "energy_cost": 4.681087543202472,
+      "settlement_cost": 0.40421052631578946,
+      "reward": -5.369095470490658,
+      "peak_kw": 1.8871465382880996,
+      "wear_cost": 0.13282567790934718,
+      "throughput_kwh": 9.914146738303138,
+      "grid_kwh": 26.117280000995407,
+      "clipped_requests": 0.0,
+      "physical_violations": 0.0,
+      "final_soc": 0.1,
+      "total_reward": -1685.8959777340665,
+      "seed_mean_bill_std": 0.0
+    },
+    "Q-learning": {
+      "bill": 6.472448817080691,
+      "energy_cost": 6.389499920702972,
+      "settlement_cost": 0.08294889637771927,
+      "reward": -6.7721611620828694,
+      "peak_kw": 2.860484880923567,
+      "wear_cost": 0.0708735545282919,
+      "throughput_kwh": 5.703821656050955,
+      "grid_kwh": 25.79978554477186,
+      "clipped_requests": 0.0,
+      "physical_violations": 0.0,
+      "final_soc": 0.42235584981562196,
+      "total_reward": -2126.458604894021,
+      "seed_mean_bill_std": 0.04174645363543595
+    },
+    "Rule-based": {
+      "bill": 5.648557613123766,
+      "energy_cost": 5.53964854066051,
+      "settlement_cost": 0.10890907246325661,
+      "reward": -5.962926647302498,
+      "peak_kw": 2.8733514863057326,
+      "wear_cost": 0.0845009152742735,
+      "throughput_kwh": 6.474522292993631,
+      "grid_kwh": 25.86962353019805,
+      "clipped_requests": 0.0,
+      "physical_violations": 0.0,
+      "final_soc": 0.39907601407978555,
+      "total_reward": -1872.3589672529845,
+      "seed_mean_bill_std": 0.0
+    }
+  },
+  "paired_bill_savings_intervals": {
+    "Q-learning": {
+      "mean": 0.16649908663714277,
+      "low": 0.13765420235133602,
+      "high": 0.196855448726997,
+      "block_days": 7,
+      "repeats": 2000
+    },
+    "Double DQN": {
+      "mean": 0.8439239612188367,
+      "low": 0.7516797206097713,
+      "high": 0.9283036007845631,
+      "block_days": 7,
+      "repeats": 2000
+    },
+    "Rule-based": {
+      "mean": 0.9903902905940684,
+      "low": 0.8712409455775714,
+      "high": 1.102273081695397,
+      "block_days": 7,
+      "repeats": 2000
+    },
+    "Oracle bound": {
+      "mean": 1.5536498341995724,
+      "low": 1.486295855403236,
+      "high": 1.6143347704022393,
+      "block_days": 7,
+      "repeats": 2000
+    }
+  },
+  "source_revision": "69e3b7c2d421b7786cd7719513008fbef1ee4742",
+  "source_dirty_at_start": false,
+  "python": "3.12.14",
+  "dependencies": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "gymnasium": "1.4.0",
+    "matplotlib": "3.11.2"
+  },
+  "data_sha256": {
+    "validation.csv": "2c3ec4faef1ddbeb341c46cb58d1714b4f1ee5a93a14a202d7fa170cd07649ef",
+    "test.csv": "c83a9e2beb151ddf79cd9af10b09825b1f58a780a0d197b7e887b4518e3b5a90",
+    "train.csv": "10aef0cdb552c633f5ff5da842c2c676bd727ca1329eae92e0dc44016210dd52"
+  }
+}

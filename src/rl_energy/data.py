@@ -90,20 +90,35 @@ def partition(frame: pd.DataFrame) -> dict[str, pd.DataFrame]:
 def prepare(archive: Path, output: Path) -> dict:
     with zipfile.ZipFile(archive) as z:
         with z.open("household_power_consumption.txt") as f:
-            frame = pd.read_csv(f, sep=";", usecols=["Date", "Time", "Global_active_power"],
-                                na_values=["?", ""], dtype=str)
+            frame = pd.read_csv(
+                f,
+                sep=";",
+                usecols=["Date", "Time", "Global_active_power"],
+                na_values=["?", ""],
+                dtype=str,
+            )
     hourly, audit = clean_minutes(frame)
     output.mkdir(parents=True, exist_ok=True)
-    audit.update(source=SOURCE, download_url=DATA_URL, archive_sha256=sha256(archive),
-                 license="CC BY 4.0", units="demand kW, hourly interval 1 h", splits={})
+    audit.update(
+        source=SOURCE,
+        download_url=DATA_URL,
+        archive_sha256=sha256(archive),
+        license="CC BY 4.0",
+        units="demand kW, hourly interval 1 h",
+        splits={},
+    )
     for name, part in partition(hourly).items():
         if part.empty:
             raise ValueError(f"Empty chronological split: {name}")
         path = output / f"{name}.csv"
         part.to_csv(path, float_format="%.8f")
         audit["splits"][name] = dict(
-            hours=len(part), days=len(part) // 24, start=str(part.index.min()),
-            end=str(part.index.max()), mean_kw=float(part.demand_kw.mean()), sha256=sha256(path)
+            hours=len(part),
+            days=len(part) // 24,
+            start=str(part.index.min()),
+            end=str(part.index.max()),
+            mean_kw=float(part.demand_kw.mean()),
+            sha256=sha256(path),
         )
     audit["excluded_years"] = [2006]
     (output / "provenance.json").write_text(json.dumps(audit, indent=2) + "\n")

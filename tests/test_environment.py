@@ -6,29 +6,29 @@ from rl_energy.environment import BatteryConfig, EnergyEnv, terminal_settlement
 
 
 def test_gym_api_and_determinism():
-    check_env(EnergyEnv(np.ones(24)*2), skip_render_check=True)
+    check_env(EnergyEnv(np.ones(24) * 2), skip_render_check=True)
 
 
 def test_energy_efficiency_and_grid_balance():
-    env = EnergyEnv(np.ones(24)*3)
+    env = EnergyEnv(np.ones(24) * 3)
     env.reset()
-    _,_,_,_,charge = env.step(4)
-    assert charge['energy_after_kwh'] == pytest.approx(4+2*.95)
-    assert charge['grid_kw'] == 5
-    _,_,_,_,discharge = env.step(0)
-    assert discharge['energy_after_kwh'] == pytest.approx(5.9-2/.95)
-    assert discharge['grid_kw'] == 1
+    _, _, _, _, charge = env.step(4)
+    assert charge["energy_after_kwh"] == pytest.approx(4 + 2 * 0.95)
+    assert charge["grid_kw"] == 5
+    _, _, _, _, discharge = env.step(0)
+    assert discharge["energy_after_kwh"] == pytest.approx(5.9 - 2 / 0.95)
+    assert discharge["grid_kw"] == 1
 
 
 def test_safety_projection_and_episode_lifecycle():
     env = EnergyEnv(np.zeros(24))
     env.reset()
-    _,_,_,_,info = env.step(0)
-    assert info['battery_kw'] == 0 and info['clipped_requests'] == 1
+    _, _, _, _, info = env.step(0)
+    assert info["battery_kw"] == 0 and info["clipped_requests"] == 1
     for _ in range(23):
-        _,_,_,_,info = env.step(4)
-        assert info['soc'] <= .9+1e-10
-        assert info['physical_violations'] == 0
+        _, _, _, _, info = env.step(4)
+        assert info["soc"] <= 0.9 + 1e-10
+        assert info["physical_violations"] == 0
     with pytest.raises(RuntimeError):
         env.step(2)
 
@@ -36,23 +36,23 @@ def test_safety_projection_and_episode_lifecycle():
 def test_terminal_ledger_prevents_free_energy():
     c = BatteryConfig()
     cost, wear, grid = terminal_settlement(3.0, c)
-    assert grid == pytest.approx(1/.95)
-    assert cost == pytest.approx(.12/.95)
+    assert grid == pytest.approx(1 / 0.95)
+    assert cost == pytest.approx(0.12 / 0.95)
     assert wear > 0
-    assert terminal_settlement(4.0,c) == (0,0,0)
+    assert terminal_settlement(4.0, c) == (0, 0, 0)
     with pytest.raises(ValueError):
         BatteryConfig(efficiency=0)
 
 
 def test_masked_random_policy_conserves_energy():
-    rng=np.random.default_rng(22)
-    env=EnergyEnv(rng.uniform(0,5,24))
+    rng = np.random.default_rng(22)
+    env = EnergyEnv(rng.uniform(0, 5, 24))
     env.reset()
     for _ in range(24):
-        action=int(rng.choice(np.flatnonzero(env.mask())))
-        _,_,_,_,i=env.step(action)
-        assert i['clipped_requests']==i['physical_violations']==0
-        p=i['battery_kw']
-        expected=p*.95 if p>=0 else p/.95
-        assert i['energy_after_kwh']-i['energy_before_kwh']==pytest.approx(expected)
-        assert i['grid_kw']==pytest.approx(i['demand_kw']+p)
+        action = int(rng.choice(np.flatnonzero(env.mask())))
+        _, _, _, _, i = env.step(action)
+        assert i["clipped_requests"] == i["physical_violations"] == 0
+        p = i["battery_kw"]
+        expected = p * 0.95 if p >= 0 else p / 0.95
+        assert i["energy_after_kwh"] - i["energy_before_kwh"] == pytest.approx(expected)
+        assert i["grid_kw"] == pytest.approx(i["demand_kw"] + p)

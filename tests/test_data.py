@@ -7,8 +7,13 @@ from rl_energy.data import clean_minutes, load_days, partition
 
 def minute_frame():
     idx = pd.date_range("2008-01-01", periods=2 * 1440, freq="min")
-    return pd.DataFrame({"Date": idx.strftime("%d/%m/%Y"), "Time": idx.strftime("%H:%M:%S"),
-                         "Global_active_power": "2.0"})
+    return pd.DataFrame(
+        {
+            "Date": idx.strftime("%d/%m/%Y"),
+            "Time": idx.strftime("%H:%M:%S"),
+            "Global_active_power": "2.0",
+        }
+    )
 
 
 def test_kw_mean_and_partial_hour_quality():
