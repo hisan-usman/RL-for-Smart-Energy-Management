@@ -48,7 +48,6 @@ PyYAML==6.0.3
 referencing==0.37.0
 reportlab==5.1.0
 requests==2.34.2
--e git+https://github.com/hisan-usman/RL-for-Smart-Energy-Management.git@79425d140a54af57ff2fcfbdf4060333b960b604#egg=rl_energy
 rpds-py==2026.9.1
 ruff==0.17.4
 scipy==1.18.1
