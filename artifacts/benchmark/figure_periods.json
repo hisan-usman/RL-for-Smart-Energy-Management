@@ -1,0 +1,6 @@
+{
+  "representative": "2010-09-07",
+  "stress": "2010-11-20",
+  "representative_rule": "median no-battery daily bill",
+  "stress_rule": "maximum no-battery operational peak"
+}

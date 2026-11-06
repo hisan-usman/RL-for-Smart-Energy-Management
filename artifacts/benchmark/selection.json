@@ -1,0 +1,12 @@
+{
+  "q_variant": "decay_0999",
+  "representative_seeds": {
+    "decay_0999": 7,
+    "ddqn": 42
+  },
+  "final_algorithm": "Double DQN",
+  "validation_reward_q": -7.037830130166534,
+  "validation_reward_dqn": -6.387885738900141,
+  "selection_rule": "maximum full-year validation mean reward across all seeds; tie by config name",
+  "test_used_for_selection": false
+}
