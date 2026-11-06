@@ -3,7 +3,7 @@
 Project 3 from the supplied ELET 6303 final-project brief, due November 20, 2026.
 One student, Muhammad Hisan Usman, PSID 2528379.
 
-| Requirement | Planned evidence |
+| Requirement | Implemented evidence |
 |---|---|
 | Real UCI household power measurements | Timestamped hourly data and provenance audit |
 | Time, demand, simulated SOC state | Gymnasium battery environment |
