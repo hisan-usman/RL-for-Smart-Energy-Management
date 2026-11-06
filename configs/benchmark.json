@@ -1,0 +1,18 @@
+{
+  "seeds": [7, 19, 42],
+  "episodes": 1500,
+  "check_every": 150,
+  "q_baseline": {"alpha": 0.15, "gamma": 0.97, "epsilon_decay": 0.995},
+  "q_variants": {
+    "baseline": {},
+    "alpha_005": {"alpha": 0.05},
+    "alpha_040": {"alpha": 0.4},
+    "gamma_090": {"gamma": 0.9},
+    "gamma_0995": {"gamma": 0.995},
+    "decay_099": {"epsilon_decay": 0.99},
+    "decay_0999": {"epsilon_decay": 0.999}
+  },
+  "dqn": {"learning_rate": 0.0003, "gamma": 0.97, "epsilon_decay": 0.995},
+  "battery": {},
+  "selection": "maximum full-year validation mean reward across all seeds; tie by config name"
+}
