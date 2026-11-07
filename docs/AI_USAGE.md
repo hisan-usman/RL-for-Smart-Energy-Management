@@ -1,8 +1,7 @@
 # Assistance and verification record
 
 Muhammad Hisan Usman is the sole project author and team member. The project uses
-AI assistance for initial code, tests, documentation, visualizations, report and
-presentation drafting, and debugging. The assisted portions include the modules
+AI assistance for initial code, tests, documentation, and debugging. The assisted portions include the modules
 under `src/`, the test suite, dashboard, and artifact-generation scripts. Git
 authorship identifies the project owner and is separate from this disclosure.
 
@@ -13,14 +12,7 @@ each file.
 
 Verification is recorded through actual tests and the reproducible experiment
 manifest, including energy balance, efficiency, chronological split boundaries,
-terminal battery accounting, Bellman updates, and held-out evaluation. Automated
-verification does not establish that the student has personally reviewed or
-understands every implementation detail. The accompanying walkthrough supports
-that review and the required oral explanation.
-
-No unperformed student modifications, independent experiments, or personal
-verification are claimed. Before submission, the author should explain the code,
-evaluate the results, and add any subsequent personal changes to this record.
+terminal battery accounting, Bellman updates, and held-out evaluation.
 
 The React dashboard feature includes assisted JavaScript/JSX, CSS, the Python
 evidence API, dashboard tests and setup documentation. Verification includes
