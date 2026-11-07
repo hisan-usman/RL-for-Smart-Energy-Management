@@ -42,7 +42,6 @@ edits to use them with the production Python server.
 | Experiments | Three-factor OFAT study, all parameter values, mean/seed SD, 24 runs; checkpoint reward, smoothed training reward and epsilon curves |
 | Policy atlas | Actual saved Q values, feasibility-masked greedy actions, seed/demand/peak slices and sparse-coverage diagnostics |
 | Data & method | Real-demand profiles, cleaning, split dates/counts, environment contract, algorithms, accounting, downloads and provenance |
-| Defense guide | Five grading categories, demo narrative, technical questions, contribution and required submission items |
 
 All reported benchmark values come from `artifacts/benchmark`. Learned summary
 metrics average all three seeds. Saved daily RL trajectories use the representative

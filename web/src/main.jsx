@@ -18,7 +18,6 @@ import {
 } from "recharts";
 import {
   ArrowUpRight,
-  ArrowRight,
   Activity,
   BatteryCharging,
   ChartNoAxesCombined,
@@ -32,7 +31,6 @@ import {
   SlidersHorizontal,
   X,
   Zap,
-  BookOpen,
   RefreshCw,
 } from "lucide-react";
 import { money, num, savings, dailyChart, curveChart } from "./format.js";
@@ -51,7 +49,6 @@ const pages = [
   ["Experiments", FlaskConical],
   ["Policy atlas", ChartNoAxesCombined],
   ["Data & method", Database],
-  ["Defense guide", BookOpen],
 ];
 async function request(path, options) {
   const response = await fetch(path, options);
@@ -430,12 +427,6 @@ function Overview({ data, onNavigate }) {
             A single household and a synthetic tariff limit external validity.
             This is a reproducible simulation study, not a field deployment.
           </p>
-          <button
-            className="secondary"
-            onClick={() => onNavigate("Defense guide")}
-          >
-            Follow the rubric <ArrowRight size={16} />
-          </button>
         </Panel>
       </div>
     </>
@@ -1377,136 +1368,6 @@ function DataMethod({ data }) {
     </>
   );
 }
-const rubric = [
-  [
-    "15",
-    "Problem & data",
-    "Define the cost/peak objective, show the real UCI source, cleaning and chronological splits.",
-    "Data & method",
-  ],
-  [
-    "25",
-    "Algorithm implementation",
-    "Explain state, actions, masked constraints, reward, Q-learning and Double DQN. Inspect a saved policy.",
-    "Policy atlas",
-  ],
-  [
-    "25",
-    "Experiments & parameters",
-    "Compare α, γ and ε decay with an identified Q baseline, all seeds and controlled changes.",
-    "Experiments",
-  ],
-  [
-    "20",
-    "Results & interpretation",
-    "Compare RL with the rule controller, cost, average/total reward, peak, violations and unseen periods.",
-    "Overview",
-  ],
-  [
-    "15",
-    "Presentation & demonstration",
-    "Replay representative and stress periods; explain demand, action and SOC. Run a custom battery scenario.",
-    "Control room",
-  ],
-];
-function Defense({ onNavigate }) {
-  return (
-    <>
-      <Intro
-        tag="COMMITTEE WALKTHROUGH"
-        title={
-          <>
-            A strong demo starts
-            <br />
-            <span>with a defensible result.</span>
-          </>
-        }
-        description="Use this evidence map to tell the story, explain the decisions, and answer the difficult questions."
-      />
-      <Panel
-        title="Every rubric category, connected"
-        eyebrow="100 POINTS · PROJECT 3"
-      >
-        <div className="rubric">
-          {rubric.map(([points, title, body, page]) => (
-            <button key={title} onClick={() => onNavigate(page)}>
-              <span className="points">
-                {points}
-                <small>points</small>
-              </span>
-              <span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </span>
-              <ArrowUpRight size={19} />
-            </button>
-          ))}
-        </div>
-      </Panel>
-      <div className="two-col">
-        <Panel title="The 10–12 minute narrative" eyebrow="DEMO RUN OF SHOW">
-          {[
-            ["0–2 min", "The question and the real data"],
-            ["2–4 min", "The simulated system and algorithms"],
-            ["4–7 min", "Controlled experiments and convergence"],
-            ["7–10 min", "Held-out results and a daily replay"],
-            ["10–12 min", "Limits, contributions and next steps"],
-          ].map(([t, s]) => (
-            <div className="receipt" key={t}>
-              <b>{t}</b>
-              <span>{s}</span>
-            </div>
-          ))}
-        </Panel>
-        <Panel
-          title="Questions worth being ready for"
-          eyebrow="TECHNICAL UNDERSTANDING"
-        >
-          <h3>Why does the rule beat RL?</h3>
-          <p>
-            The tariff structure is simple and known. A targeted rule exploits
-            it directly; finite-budget learning and a mixed cost/peak reward do
-            not guarantee superiority.
-          </p>
-          <h3>What prevents free energy?</h3>
-          <p>
-            Power/SOC/no-export constraints and efficiency apply every hour. A
-            terminal settlement accounts for the difference from the initial
-            stored energy.
-          </p>
-          <h3>What would improve this study?</h3>
-          <p>
-            Longer training, denser coverage and tuned reward weights are
-            hypotheses for future controlled studies. Multi-household evaluation
-            and realistic tariffs are needed before deployment claims.
-          </p>
-        </Panel>
-      </div>
-      <Panel title="Submission & contribution" eyebrow="BEYOND THE DASHBOARD">
-        <p>
-          <b>Muhammad Hisan Usman · PSID 2528379</b>
-        </p>
-        <p>
-          This interface supports the demonstration; submit the commented
-          source, experimental settings, figures/tables, final report,
-          contribution statement and 10–12 minute presentation as required by
-          the assignment. The report and presentation are delivered separately
-          through their review PR.
-        </p>
-        <p>
-          The code and documentation identify assisted portions as required by
-          the course AI-use policy. Review the source and verify that you can
-          explain the simulator, updates, experimental controls and conclusions.
-        </p>
-        <p className="caption">
-          Sole student author and contributor — Muhammad Hisan Usman. Coding and
-          debugging assistance is disclosed in docs/AI_USAGE.md and this
-          dashboard feature’s documentation.
-        </p>
-      </Panel>
-    </>
-  );
-}
 // The sidebar switches research views without discarding the benchmark evidence.
 function App() {
   const [page, setPage] = useState("Overview"),
@@ -1618,10 +1479,8 @@ function App() {
             <Experiments data={data} />
           ) : page === "Policy atlas" ? (
             <Policy />
-          ) : page === "Data & method" ? (
-            <DataMethod data={data} />
           ) : (
-            <Defense onNavigate={navigate} />
+            <DataMethod data={data} />
           )}
           <footer>
             <span>

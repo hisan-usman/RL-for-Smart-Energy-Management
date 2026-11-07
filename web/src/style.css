@@ -940,58 +940,6 @@ pre {
   border-radius: 8px;
   color: #7483a3;
 }
-.rubric {
-  display: flex;
-  flex-direction: column;
-}
-.rubric button {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  text-align: left;
-  background: white;
-  border: 0;
-  border-bottom: 1px solid #edf0f7;
-  padding: 22px 0;
-  color: #8c9ab3;
-}
-.rubric button:last-child {
-  border: 0;
-}
-.rubric button:hover {
-  background: #fafbff;
-}
-.rubric button > svg {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-.points {
-  background: #f0f3ff;
-  min-width: 54px;
-  width: 54px;
-  height: 54px;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: #6b80d6;
-  font-weight: 500;
-}
-.points small {
-  font-size: 8px;
-  color: #97a6cd;
-}
-.rubric h3 {
-  margin-bottom: 7px;
-  color: #53617e;
-}
-.rubric p {
-  font-size: 10px;
-  line-height: 1.8;
-  color: #98a2b6;
-}
 @media (min-width: 1600px) {
   main {
     padding: 45px 55px 0;
@@ -1304,24 +1252,6 @@ pre {
   .three-col p {
     margin-top: 5px;
   }
-  .rubric button {
-    gap: 12px;
-  }
-  .points {
-    min-width: 43px;
-    width: 43px;
-    height: 47px;
-    font-size: 17px;
-  }
-  .rubric h3 {
-    font-size: 11px;
-  }
-  .rubric p {
-    font-size: 9px;
-  }
-  .rubric button > svg {
-    width: 15px;
-  }
   .downloads a {
     min-width: 100%;
   }
@@ -1411,10 +1341,6 @@ td small {
 .panel-head .eyebrow {
   font-size: 9px;
 }
-.rubric p {
-  font-size: 12px;
-}
-.rubric h3,
 h3 {
   font-size: 14px;
 }
@@ -1474,12 +1400,6 @@ select {
   .uncertainty-grid small {
     display: block;
     margin: 3px 0;
-  }
-  .rubric p {
-    font-size: 10px;
-  }
-  .rubric h3 {
-    font-size: 12px;
   }
   .note {
     font-size: 11px;
