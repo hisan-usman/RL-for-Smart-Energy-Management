@@ -21,3 +21,9 @@ that review and the required oral explanation.
 No unperformed student modifications, independent experiments, or personal
 verification are claimed. Before submission, the author should explain the code,
 evaluate the results, and add any subsequent personal changes to this record.
+
+The React dashboard feature includes assisted JavaScript/JSX, CSS, the Python
+evidence API, dashboard tests and setup documentation. Verification includes
+evidence fidelity, sandbox constraints, request boundaries, seed aggregation and
+interactive browser checks. The frontend changes presentation and in-memory
+exploration; it does not regenerate or alter the recorded scientific results.
