@@ -280,5 +280,4 @@ Those improvements have not been measured here and are not claimed as results.
 
 Muhammad Hisan Usman is the sole student author and contributor. AI-assisted
 portions and verification are recorded in [the assistance disclosure](docs/AI_USAGE.md),
-as required by the assignment. Automated checks do not establish personal
-understanding; the implementation and findings should be explainable by the author.
+as required by the assignment. For queries, reach out at musman6@cougarnet.uh.edu
