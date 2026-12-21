@@ -11,7 +11,7 @@ authors = [{name = "Muhammad Hisan Usman", email = "hisan.usman20@gmail.com"}]
 dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<4", "scipy>=1.12,<2", "gymnasium>=1.0,<2", "matplotlib>=3.8,<4"]
 
 [project.optional-dependencies]
-deep = ["torch>=2.3,<3"]
+deep = ["torch>=2.3,<3", "filelock>=4.3.0,<5"]
 demo = ["streamlit>=1.40,<2"]
 report = ["reportlab>=4,<6"]
 dev = ["pytest>=8,<10", "ruff>=0.8,<1"]
